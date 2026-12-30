@@ -1,75 +1,22 @@
-# React + TypeScript + Vite
+# Boutique Sénégalaise
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Petite boutique en ligne pour vendre des produits sénégalais, avec catalogue, filtres et panier.
 
-Currently, two official plugins are available:
+## Lancer le projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+npm install
+npm run dev
 
-## React Compiler
+## Comparaison Atelier 1 / Atelier 2
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Combien de fois on écrit afficherPanier() ou afficherCatalogue() ?
+- Atelier 1 : à chaque action, après chaque ajout, retrait, filtre. On doit y penser à chaque fois.
+- Atelier 2 : 0 fois. On ne les appelle jamais, React re-affiche tout seul quand l'état change.
 
-## Expanding the ESLint configuration
+2. Quels fichiers sont identiques dans les deux ateliers ? Pourquoi ?
+- types.ts, catalogue.ts, outils.ts, panier.ts
+- Parce que la logique métier ne change pas, seule la façon d'afficher change.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+3. Avantage de React ressenti, et difficulté rencontrée ?
+- Avantage : plus besoin de re-afficher à la main, l'écran suit l'état tout seul.
+- Difficulté : comprendre les props et les types, et faire passer les données entre App et les composants.
