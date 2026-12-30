@@ -6,7 +6,15 @@ function App() {
   return (
     <>
       <Entete nombreArticles={0} />
-      <Catalogue produits={catalogue} onAjouter={() => {}} />
+      <main className="page">
+        <section>
+          <Catalogue produits={catalogue} onAjouter={() => {}} />
+        </section>
+        <aside className="panier">
+          <h2>Mon panier</h2>
+          <p>Votre panier est vide.</p>
+        </aside>
+      </main>
     </>
   );
 }
